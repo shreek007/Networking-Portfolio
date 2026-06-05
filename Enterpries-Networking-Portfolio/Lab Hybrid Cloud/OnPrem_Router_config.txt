@@ -1,0 +1,32 @@
+!
+hostname OnPrem_Edge_Router
+!
+crypto isakmp policy 10
+ encryption aes
+ hash sha
+ authentication pre-share
+ group 2
+!
+crypto isakmp key CISCO_CLOUD_SECRET address 203.0.113.2
+!
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+!
+crypto map MY_VPN_MAP 10 ipsec-isakmp
+ set peer 203.0.113.2
+ set transform-set VPN-SET
+ match address 100
+!
+interface GigabitEthernet0/0
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/1
+ ip address 203.0.113.1 255.255.255.252
+ crypto map MY_VPN_MAP
+ no shutdown
+!
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+!
+access-list 100 permit ip 192.168.10.0 0.0.0.255 172.16.0.0 0.0.255.255
+!
+end

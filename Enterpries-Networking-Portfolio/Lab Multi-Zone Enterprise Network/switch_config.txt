@@ -1,0 +1,35 @@
+!
+version 15.0
+no service password-encryption
+!
+hostname Access_Switch
+!
+vlan 10
+ name Corporate_Zone
+!
+vlan 20
+ name Server_Zone
+!
+vlan 30
+ name Security_Zone
+!
+interface FastEthernet0/1
+ switchport mode trunk
+ no shutdown
+!
+interface FastEthernet0/2
+ switchport access vlan 10
+ switchport mode access
+ no shutdown
+!
+interface FastEthernet0/3
+ switchport access vlan 20
+ switchport mode access
+ no shutdown
+!
+interface FastEthernet0/4
+ switchport access vlan 30
+ switchport mode access
+ no shutdown
+!
+end
